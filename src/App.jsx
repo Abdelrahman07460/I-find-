@@ -1,61 +1,46 @@
+// src/App.jsx
 import "./App.css";
-import { Link, BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Container from "react-bootstrap/Container";
-import Nav from "react-bootstrap/Nav";
-import Navbar from "react-bootstrap/Navbar";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
+// Import Pages
 import Home from "./pages/Home/Home";
 import Courses from "./pages/Courses/Courses";
 import About from "./pages/About/About";
-import Blog from "./pages/Blog/Blog";
+import Events from "./pages/Events/Events";
+import QA from "./pages/QA/QA";
 import Contact from "./pages/Contact/Contact";
-import { MapPin } from "lucide-react";
+import MapPage from "./pages/Map/MapPage";
+import Login from "./pages/Auth/Login";
+import Register from "./pages/Auth/Register";
+import Profile from "./pages/Profile/Profile";
+import AdminDashboard from "./pages/Admin/AdminDashboard";
+
+// Import Components
+import Chatbot from "./components/Chatbot/Chatbot";
+import Navigation from "./components/Navigation/Navigation";
+
 function App() {
   return (
     <Router>
-      <div>
-        <Navbar expand="lg" className="position-absolute w-100">
-          <Container>
-            <Navbar.Brand>
-              <Link to="/" className="navbar-brand d-flex align-items-center">
-                <MapPin size={40} color="#dc3545" strokeWidth={3} />
-                <span className="mx-2 text-light lh-1 fw-semibold">
-                  UTM
-                  <br></br>I-FIND
-                </span>
-              </Link>
-            </Navbar.Brand>
-            <Navbar.Toggle
-              aria-controls="basic-navbar-nav"
-              className="bg-light"
-            />
-            <Navbar.Collapse id="basic-navbar-nav">
-              <Nav className="me-auto justify-content-end w-100">
-                <Link to="/" className="nav-link text-uppercase">
-                  Home
-                </Link>
-                <Link to="/courses" className="nav-link text-uppercase">
-                  Our courses
-                </Link>
-                <Link to="/about" className="nav-link text-uppercase">
-                  About us
-                </Link>
-                <Link to="/blog" className="nav-link text-uppercase">
-                  Activities
-                </Link>
-                <Link to="/contact" className="nav-link text-uppercase">
-                  Contact
-                </Link>
-              </Nav>
-            </Navbar.Collapse>
-          </Container>
-        </Navbar>
+      <div style={{ position: "relative" }}>
+        {/* WE ADD THE NEW NAVBAR HERE */}
+        <Navigation />
 
+        {/* ROUTING SECTION */}
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/map" element={<MapPage />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/about" element={<About />} />
-          <Route path="/blog" element={<Blog />} />
+          <Route path="/events" element={<Events />} />
+          <Route path="/qa" element={<QA />} />
           <Route path="/contact" element={<Contact />} />
+
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/admin" element={<AdminDashboard />} />
         </Routes>
 
         <footer>
@@ -68,6 +53,8 @@ function App() {
             </div>
           </div>
         </footer>
+
+        <Chatbot />
       </div>
     </Router>
   );

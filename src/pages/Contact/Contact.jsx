@@ -1,10 +1,62 @@
+import React, { useState } from "react";
 import "./Contact.css";
 import Form from "react-bootstrap/Form";
 import Col from "react-bootstrap/Col";
 import Row from "react-bootstrap/Row";
 import Button from "react-bootstrap/Button";
+import Alert from "react-bootstrap/Alert"; // Added for feedback
+import { db } from "../../config/firebase"; // Connect to DB
+import { collection, addDoc } from "firebase/firestore";
 
 function Contact() {
+  // 1. State for your specific fields
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    address: "",
+    postcode: "",
+    message: "",
+  });
+
+  const [loading, setLoading] = useState(false);
+  const [msg, setMsg] = useState("");
+
+  // 2. Handle Typing
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  // 3. Handle Submit
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setMsg("");
+
+    try {
+      // Save to Firebase 'messages' collection
+      await addDoc(collection(db, "messages"), {
+        ...formData,
+        createdAt: new Date().toISOString(),
+        read: false,
+      });
+      setMsg("Message sent successfully! We will get back to you soon.");
+      // Clear form
+      setFormData({
+        firstName: "",
+        lastName: "",
+        email: "",
+        address: "",
+        postcode: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error("Error sending message:", error);
+      setMsg("Error sending message. Please try again.");
+    }
+    setLoading(false);
+  };
+
   return (
     <div className="contact-page">
       <header className="height-75">
@@ -19,21 +71,48 @@ function Contact() {
       </header>
 
       <div className="container my-5 d-flex justify-content-center">
-        <Form id="contact-form">
+        {/* Added onSubmit handler */}
+        <Form id="contact-form" onSubmit={handleSubmit} className="w-100">
+          {/* Success/Error Message */}
+          {msg && (
+            <Alert variant={msg.includes("Error") ? "danger" : "success"}>
+              {msg}
+            </Alert>
+          )}
+
           <Row className="mb-3">
             <Col sm={12} md={6} className="mb-3 mb-md-0">
               <Form.Label>First Name</Form.Label>
-              <Form.Control placeholder="First name" />
+              <Form.Control
+                name="firstName"
+                placeholder="First name"
+                value={formData.firstName}
+                onChange={handleChange}
+                required
+              />
             </Col>
             <Col sm={12} md={6}>
               <Form.Label>Last Name</Form.Label>
-              <Form.Control placeholder="Last name" />
+              <Form.Control
+                name="lastName"
+                placeholder="Last name"
+                value={formData.lastName}
+                onChange={handleChange}
+                required
+              />
             </Col>
           </Row>
 
           <Form.Group className="mb-3">
             <Form.Label>Email</Form.Label>
-            <Form.Control type="email" placeholder="Enter email" />
+            <Form.Control
+              name="email"
+              type="email"
+              placeholder="Enter email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+            />
             <Form.Text className="text-muted">
               We'll never share your email with anyone else.
             </Form.Text>
@@ -41,23 +120,40 @@ function Contact() {
 
           <Form.Group className="mb-3">
             <Form.Label>Address</Form.Label>
-            <Form.Control placeholder="Your address" />
+            <Form.Control
+              name="address"
+              placeholder="Your address"
+              value={formData.address}
+              onChange={handleChange}
+            />
           </Form.Group>
 
           <Row className="mb-3">
             <Col sm={12} md={6}>
               <Form.Label>Postcode</Form.Label>
-              <Form.Control placeholder="Postcode" />
+              <Form.Control
+                name="postcode"
+                placeholder="Postcode"
+                value={formData.postcode}
+                onChange={handleChange}
+              />
             </Col>
           </Row>
 
           <Form.Group className="mb-3">
             <Form.Label>Your Message</Form.Label>
-            <Form.Control as="textarea" rows={3} />
+            <Form.Control
+              name="message"
+              as="textarea"
+              rows={3}
+              value={formData.message}
+              onChange={handleChange}
+              required
+            />
           </Form.Group>
 
-          <Button variant="danger btn-lg" type="submit">
-            Submit
+          <Button variant="danger btn-lg" type="submit" disabled={loading}>
+            {loading ? "Sending..." : "Submit"}
           </Button>
         </Form>
       </div>

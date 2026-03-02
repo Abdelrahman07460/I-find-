@@ -9,51 +9,32 @@ function FaqAccordion() {
           Frequently asked questions
         </h2>
         <p className="text-center mb-5">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Fugiat
-          numquam rem expedita similique necessitatibus dolore magnam natus sit
-          ipsa, quae neque accusantium placeat laudantium mollitia,
-          reprehenderit alias incidunt, delectus obcaecati cupiditate sed omnis
-          repudiandae eos! Quasi unde veritatis labore quibusdam.
+        support students—especially new and international students—by providing quick, clear, and centralized answers to commonly asked questions about university life at UTM.
         </p>
         <Accordion defaultActiveKey="" flush>
           <Accordion.Item eventKey="0">
-            <Accordion.Header>First question ?</Accordion.Header>
+            <Accordion.Header>Where can I see the list of courses and credit hours required for my degree?</Accordion.Header>
             <Accordion.Body>
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit.
-              Molestiae ab deserunt eaque nostrum voluptate, facilis ratione quo
-              ducimus quod qui eius nobis quam temporibus similique fugit?
-              Molestias, illo, maxime nulla aliquid ut pariatur corrupti
-              aspernatur dolor assumenda quos officia eos?
+              Refe to UTM student logbook attached below
+              
             </Accordion.Body>
           </Accordion.Item>
           <Accordion.Item eventKey="1">
-            <Accordion.Header>Second question ?</Accordion.Header>
+            <Accordion.Header>How do I join student communities or cultural clubs at UTM?</Accordion.Header>
             <Accordion.Body>
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit.
-              Molestiae ab deserunt eaque nostrum voluptate, facilis ratione quo
-              ducimus quod qui eius nobis quam temporibus similique fugit?
-              Molestias, illo, maxime nulla aliquid ut pariatur corrupti
-              aspernatur dolor assumenda quos officia eos?
+              Answer
             </Accordion.Body>
           </Accordion.Item>
           <Accordion.Item eventKey="2">
-            <Accordion.Header>Third question ?</Accordion.Header>
+            <Accordion.Header>How can I get my student ID card?</Accordion.Header>
             <Accordion.Body>
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit.
-              Molestiae ab deserunt eaque nostrum voluptate, facilis ratione quo
-              ducimus quod qui eius nobis quam temporibus similique fugit?
-              Molestias, illo, maxime nulla aliquid ut pariatur corrupti
-              aspernatur dolor assumenda quos officia eos?
+            Answer
             </Accordion.Body>
           </Accordion.Item>
           <Accordion.Item eventKey="3">
-            <Accordion.Header>Fourth question ?</Accordion.Header>
+            <Accordion.Header>How do I access Wi-Fi on campus?</Accordion.Header>
             <Accordion.Body>
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit.
-              Molestiae ab deserunt eaque nostrum voluptate, facilis ratione quo
-              ducimus quod qui eius nobis quam temporibus similique fugit?
-              Molestias, illo, maxime nulla aliquid ut pariatur corrupti
-              aspernatur dolor assumenda quos officia eos?
+            Answer
             </Accordion.Body>
           </Accordion.Item>
         </Accordion>

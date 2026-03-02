@@ -4,8 +4,8 @@ import { useState, useEffect } from "react";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 import "./BackGround.css";
 
-const Slide = ({ images, currentIndex }) => {
-  const [currentImageIndex, setCurrentImageIndex] = useState(currentIndex);
+const Slide = ({ images }) => {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -16,19 +16,6 @@ const Slide = ({ images, currentIndex }) => {
 
     return () => clearInterval(interval);
   }, [images]);
-
-  const titles = [
-    "UTM library Sultanah Zanariah",
-    "Masjid Sultan Ismail",
-    "UTM INTERNATIONAL",
-  ];
-  const descriptions = ["Description 1", "Description 2", "Description 3"];
-
-  const mapUrls = [
-    "https://maps.app.goo.gl/FkQRVPxzTAsxxJXm9",
-    "https://maps.app.goo.gl/Y57zV3i9qkPNRdL78",
-    "https://maps.app.goo.gl/rG2CRJoFp3TdXHY7A",
-  ];
 
   const goToPreviousSlide = () => {
     setCurrentImageIndex((prevIndex) =>
@@ -52,56 +39,57 @@ const Slide = ({ images, currentIndex }) => {
         transition: "background-image 0.5s ease-in-out",
       }}
     >
-      <div className="container d-flex flex-column align-items-center justify-between">
-        <h2 className="text-center p-50">
-          Welcome To <span className="text-danger">UTM I-FIND</span>
-        </h2>
-        <h1 className="text-center fw-semibold">{titles[currentImageIndex]}</h1>
-        <p className="text-center">{descriptions[currentImageIndex]}</p>
+      <div className="container d-flex flex-column align-items-center text-center">
+        <h1
+          className="display-3 fw-bold"
+          style={{ textShadow: "2px 2px 5px rgba(0,0,0,0.5)" }}
+        >
+          Navigate UTM Like Never Before
+        </h1>
+
+        <p className="lead my-4 w-75">
+          Welcome to <span className="text-danger fw-bold">i-Find</span>, your
+          all-in-one digital navigator for Universiti Teknologi Malaysia. Find
+          buildings, connect with the community, and get answers instantly.
+        </p>
+
         <div className="d-flex flex-column flex-sm-row align-items-center">
-          {mapUrls.map(
-            (url, index) =>
-              currentImageIndex === index && (
-                <a
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  key={index}
-                >
-                  <button
-                    type="button"
-                    className="btn btn-outline-light btn-lg mx-0 mx-sm-2 my-2 my-sm-0"
-                  >
-                    View in Map
-                  </button>
-                </a>
-              )
-          )}
-          <Link to="/contact">
+          <Link to="/map">
             <button
               type="button"
               className="btn btn-danger btn-lg mx-0 mx-sm-2 my-2 my-sm-0"
             >
-              Contact Us
+              Launch Campus Map
+            </button>
+          </Link>
+
+          {/* --- FIXED LINK HERE: Changed /blog to /events --- */}
+          <Link to="/events">
+            <button
+              type="button"
+              className="btn btn-outline-light btn-lg mx-0 mx-sm-2 my-2 my-sm-0"
+            >
+              Visit Events Hub
             </button>
           </Link>
         </div>
-        <div className="position-absolute bottom-0 start-0 m-5">
-          <button
-            type="button"
-            className="btn btn-light mx-2 flex flex-colum"
-            onClick={goToPreviousSlide}
-          >
-            <ArrowLeft size={28} color="#dc3545" />
-          </button>
-          <button
-            type="button"
-            className="btn btn-light mx-2"
-            onClick={goToNextSlide}
-          >
-            <ArrowRight size={28} color="#dc3545" />
-          </button>
-        </div>
+      </div>
+
+      <div className="position-absolute bottom-0 start-0 m-3 m-md-5">
+        <button
+          type="button"
+          className="btn btn-light mx-2"
+          onClick={goToPreviousSlide}
+        >
+          <ArrowLeft size={28} color="#dc3545" />
+        </button>
+        <button
+          type="button"
+          className="btn btn-light mx-2"
+          onClick={goToNextSlide}
+        >
+          <ArrowRight size={28} color="#dc3545" />
+        </button>
       </div>
     </div>
   );
@@ -109,7 +97,6 @@ const Slide = ({ images, currentIndex }) => {
 
 Slide.propTypes = {
   images: PropTypes.arrayOf(PropTypes.string).isRequired,
-  currentIndex: PropTypes.number.isRequired,
 };
 
 export { Slide };

@@ -22,13 +22,10 @@ function ChooseSection() {
               </div>
               <Card.Body>
                 <Card.Title className="text-center text-capitalize mb-3">
-                  2 trophies received
+                Top-Ranked University in Engineering and Technology
                 </Card.Title>
                 <Card.Text className="text-center">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                  Impedit laborum qui facilis perspiciatis, ab pariatur! Eaque
-                  maxime ratione illum distinctio?
-                </Card.Text>
+                UTM is one of Malaysia’s leading universities, especially known for its strong programs in engineering, technology, and computer science. It consistently ranks well in global university rankings like QS and is recognized for research and innovation. If you're aiming for a tech-focused or engineering degree, UTM has a solid academic reputation.                </Card.Text>
               </Card.Body>
             </Card>
           </div>
@@ -48,13 +45,10 @@ function ChooseSection() {
               </div>
               <Card.Body>
                 <Card.Title className="text-center text-capitalize mb-3">
-                  We keep our students happy
+                Vibrant Campus Life and Cultural Diversity
                 </Card.Title>
                 <Card.Text className="text-center">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                  Impedit laborum qui facilis perspiciatis, ab pariatur! Eaque
-                  maxime ratione illum distinctio?
-                </Card.Text>
+                UTM hosts a large community of local and international students. The university supports a wide range of clubs, sports, and cultural activities, so you’ll have a well-balanced student life.                 </Card.Text>
               </Card.Body>
             </Card>
           </div>
@@ -74,12 +68,12 @@ function ChooseSection() {
               </div>
               <Card.Body>
                 <Card.Title className="text-center text-capitalize mb-3">
-                  3 locations in Malaysia
+                  3 Strategic Location
                 </Card.Title>
                 <Card.Text className="text-center">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                  Impedit laborum qui facilis perspiciatis, ab pariatur! Eaque
-                  maxime ratione illum distinctio?
+                The main campus is located in Skudai, Johor Bahru, which is close to Singapore.
+                This gives you exposure to international opportunities, including potential internships, industrial training, or even job prospects in both Malaysia and Singapore. 
+                Plus, the campus itself is peaceful, green, and spacious—great for focusing on studies.
                 </Card.Text>
               </Card.Body>
             </Card>
